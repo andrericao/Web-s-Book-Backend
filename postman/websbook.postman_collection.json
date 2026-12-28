@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "Web's Book API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080/v1" }],
+  "item": [
+    {
+      "name": "health responde UP",
+      "request": { "method": "GET", "url": "{{baseUrl}}/actuator/health" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 e UP', () => {",
+        "  pm.response.to.have.status(200);",
+        "  pm.expect(pm.response.json().status).to.eql('UP');",
+        "});"
+      ] } }]
+    },
+    {
+      "name": "nega por padrão",
+      "request": { "method": "GET", "url": "{{baseUrl}}/qualquer-coisa" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('401 em problem+json', () => {",
+        "  pm.response.to.have.status(401);",
+        "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json');",
+        "  pm.expect(pm.response.json().code).to.eql('NAO_AUTENTICADO');",
+        "});"
+      ] } }]
+    }
+  ]
+}
