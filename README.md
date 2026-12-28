@@ -29,8 +29,12 @@ npx newman@6 run postman/websbook.postman_collection.json    # com a API no ar
 
 ## Publicar (Docker)
 
-A imagem vem do `Dockerfile`. Variáveis: `DB_URL` (formato `jdbc:postgresql://host:5432/banco`), `DB_USER`,
-`DB_PASSWORD`, `CORS_ALLOWED_ORIGINS` e `SERVER_PORT` (sem ela vale `PORT`, depois 8080).
+A imagem vem do `Dockerfile`. Variáveis:
+
+- Banco: `DATABASE_URL` no formato do Render (`postgresql://usuario:senha@host/banco`), ou `DB_URL`
+  (esse formato ou `jdbc:postgresql://host:5432/banco`), `DB_USER` e `DB_PASSWORD`. Se vierem as duas, vale `DB_URL`.
+- `CORS_ALLOWED_ORIGINS` e `SERVER_PORT` (sem ela vale `PORT`, depois 8080).
+
 Verificação de saúde: `/v1/actuator/health`.
 
 ## Licença
