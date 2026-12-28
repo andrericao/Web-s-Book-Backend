@@ -8,7 +8,7 @@ API do Web's Book (Java 21, Spring Boot 3.5, PostgreSQL). O contrato e as regras
 Requer Java 21 e Docker.
 
 ```sh
-cp .env.example .env    # preencha DB_URL (jdbc:postgresql://localhost:5432/websbook), DB_USER (websbook) e DB_PASSWORD
+cp .env.example .env    # preencha DB_URL (jdbc:postgresql://localhost:5432/websbook), DB_USER (websbook) e DB_PASSWORD; porta 5432 ocupada? mude DB_PORT e a porta em DB_URL
 docker compose up -d
 ./mvnw spring-boot:run
 ```
