@@ -29,3 +29,5 @@ jobs:
       - name: Log da API
         if: failure()
         run: cat api.log
+      - name: Constrói a imagem de publicação
+        run: docker build -t websbook .

@@ -1,20 +1,8 @@
 --liquibase formatted sql
 
---changeset websbook:acervo-002
-insert into parte (tema, ordem, disponivel) values
-    ('dinheiro', 1, true),
-    ('carreira', 2, true),
-    ('familia', 3, false),
-    ('relacionamentos', 4, false),
-    ('saude-emocional', 5, false),
-    ('estudos', 6, false);
-
-insert into capitulo (id, tema, titulo, ordem) values
-    ('c0000000-0000-4000-8000-000000000001', 'dinheiro', 'Dívidas', 1),
-    ('c0000000-0000-4000-8000-000000000002', 'dinheiro', 'Primeiro negócio', 2),
-    ('c0000000-0000-4000-8000-000000000003', 'carreira', 'Primeiro emprego', 1),
-    ('c0000000-0000-4000-8000-000000000004', 'carreira', 'Mudança de área', 2);
-
+-- Vão para produção, identificados como exemplo. Para retirar, acrescente um changeset novo com:
+-- delete from experiencia where exemplo;
+--changeset websbook:acervo-003-exemplos
 insert into experiencia
     (id, capitulo_id, revisao_id, titulo, historia, ensinamentos, licao, idioma, anonimo, exemplo, publicada_em)
 values
@@ -42,4 +30,4 @@ values
      'Recomeçar pede paciência e uma reserva para os primeiros meses.',
      'Comece antes de largar o que paga as contas.',
      'pt-BR', true, true, '2026-12-04T12:00:00Z');
---rollback delete from experiencia where exemplo; delete from capitulo; delete from parte;
+--rollback delete from experiencia where exemplo;

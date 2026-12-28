@@ -27,6 +27,12 @@ O banco já vem com experiências de exemplo (coluna `exemplo`, título começan
 npx newman@6 run postman/websbook.postman_collection.json    # com a API no ar
 ```
 
+## Publicar (Docker)
+
+A imagem vem do `Dockerfile`. Variáveis: `DB_URL` (formato `jdbc:postgresql://host:5432/banco`), `DB_USER`,
+`DB_PASSWORD`, `CORS_ALLOWED_ORIGINS` e `SERVER_PORT` (sem ela vale `PORT`, depois 8080).
+Verificação de saúde: `/v1/actuator/health`.
+
 ## Licença
 
 [AGPL-3.0](LICENSE) com termo de atribuição ([NOTICE](NOTICE)).

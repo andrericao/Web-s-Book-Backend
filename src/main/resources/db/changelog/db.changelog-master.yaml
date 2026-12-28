@@ -3,4 +3,6 @@ databaseChangeLog:
   - include:
       file: db/changelog/acervo/001-tabelas.sql
   - include:
-      file: db/changelog/acervo/002-exemplos.sql
+      file: db/changelog/acervo/002-temas.sql
+  - include:
+      file: db/changelog/acervo/003-exemplos.sql
