@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: websbook
+      POSTGRES_USER: ${DB_USER:-websbook}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "websbook"]
+      interval: 3s
+      retries: 20
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+volumes:
+  postgres:
