@@ -8,6 +8,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -26,6 +27,11 @@ public class SegurancaConfig {
         "/v3/api-docs", "/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**"
     };
 
+    /** Leitura do livro sem login (openapi.yaml, security: []). Só GET. */
+    private static final String[] LEITURA_PUBLICA = {
+        "/partes", "/partes/*/capitulos", "/experiencias", "/experiencias/*"
+    };
+
     @Bean
     SecurityFilterChain filtros(HttpSecurity http) throws Exception {
         return http
@@ -37,6 +43,7 @@ public class SegurancaConfig {
                 .authorizeHttpRequests(a -> a
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(CAMINHOS_PUBLICOS).permitAll()
+                        .requestMatchers(HttpMethod.GET, LEITURA_PUBLICA).permitAll()
                         .anyRequest().denyAll())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint((req, res, ex) ->

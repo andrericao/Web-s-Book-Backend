@@ -8,6 +8,12 @@ import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServic
 @SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
 public class WebsBookApplication {
 
+    // Sem envio de dados de uso a terceiros. O Liquibase só lê isto de propriedade do sistema
+    // ou variável de ambiente, não do application.yml.
+    static {
+        System.setProperty("liquibase.analytics.enabled", "false");
+    }
+
     public static void main(String[] args) {
         SpringApplication.run(WebsBookApplication.class, args);
     }

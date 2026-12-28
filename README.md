@@ -17,6 +17,9 @@ docker compose up -d
 - Health: `/v1/actuator/health`
 - Swagger: `/v1/swagger-ui.html`
 
+Leitura sem login: `/v1/partes`, `/v1/partes/{tema}/capitulos`, `/v1/experiencias` e `/v1/experiencias/{id}`.
+O banco já vem com experiências de exemplo (coluna `exemplo`, título começando com "Exemplo:").
+
 ## Testar
 
 ```sh

@@ -1,2 +1,6 @@
 # Changelog mestre: cada mudança de banco entra aqui por um include.
-databaseChangeLog: []
+databaseChangeLog:
+  - include:
+      file: db/changelog/acervo/001-tabelas.sql
+  - include:
+      file: db/changelog/acervo/002-exemplos.sql
