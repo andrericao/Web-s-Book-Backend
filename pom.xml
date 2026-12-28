@@ -91,6 +91,14 @@
         <artifactId>spring-boot-maven-plugin</artifactId>
       </plugin>
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- Aspas: sem elas, um apóstrofo ou espaço no caminho da pasta impede os testes de rodar. -->
+          <argLine>"@{jacocoArgLine}"</argLine>
+        </configuration>
+      </plugin>
+      <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
         <version>0.8.14</version>
@@ -99,6 +107,9 @@
             <goals>
               <goal>prepare-agent</goal>
             </goals>
+            <configuration>
+              <propertyName>jacocoArgLine</propertyName>
+            </configuration>
           </execution>
           <execution>
             <id>cobertura-minima</id>
